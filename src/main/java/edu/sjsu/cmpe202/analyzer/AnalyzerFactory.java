@@ -17,6 +17,7 @@ public final class AnalyzerFactory {
         Map<Classifier, Aggregator> pipeline = new LinkedHashMap<>();
         pipeline.put(new SensorClassifier(), new SensorAggregator());
         pipeline.put(new DeviceClassifier(), new DeviceAggregator());
+        pipeline.put(new AccessClassifier(), new AccessAggregator());
         return pipeline;
     }
 

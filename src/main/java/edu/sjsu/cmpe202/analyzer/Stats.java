@@ -24,6 +24,10 @@ public final class Stats {
         return Math.sqrt(sum_sq / values.size());
     }
 
+    public static long percentile(List<Long> sorted, int p) {
+        return sorted.get((int) Math.ceil(p / 100.0 * sorted.size()) - 1);
+    }
+
     public static Number round1(double value) {
         BigDecimal rounded = BigDecimal.valueOf(value).setScale(1, RoundingMode.HALF_UP);
         if (rounded.stripTrailingZeros().scale() <= 0) {
