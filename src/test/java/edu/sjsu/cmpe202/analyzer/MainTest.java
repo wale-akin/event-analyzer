@@ -39,5 +39,6 @@ class MainTest {
                 }
                 """;
         assertEquals(expected, Files.readString(out_dir.resolve("sensors.json")));
+        assertEquals("{}\n", Files.readString(out_dir.resolve("devices.json")));
     }
 }
