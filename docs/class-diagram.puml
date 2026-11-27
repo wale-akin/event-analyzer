@@ -1,0 +1,87 @@
+@startuml
+skinparam style strictuml
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam shadowing false
+skinparam linetype ortho
+skinparam nodesep 60
+skinparam ranksep 70
+skinparam dpi 130
+hide empty members
+
+title Event Stream Analyzer - Class Diagram
+
+class Main {
+  + {static} main(args : String[]) : void
+  ~ {static} run(args : String[]) : int
+}
+
+class AnalyzerFactory <<Factory>> {
+  + {static} createParser() : LineParser
+  + {static} createPipeline() : Map<Classifier, Aggregator>
+  + {static} createWriters() : List<ReportWriter>
+}
+
+package "<<Strategy>> input format" as InputFormat {
+  interface LineParser {
+    + parse(line : String) : Optional<Map<String, String>>
+  }
+  class KeyValueLineParser
+}
+
+package "<<Strategy>> record type" as RecordType {
+  interface Classifier {
+    + matches(fields : Map<String, String>) : boolean
+  }
+  class SensorClassifier
+  class DeviceClassifier
+  class AccessClassifier
+
+  interface Aggregator {
+    + name() : String
+    + add(fields : Map<String, String>) : void
+    + result() : Map<String, Object>
+  }
+  class SensorAggregator
+  class DeviceAggregator
+  class AccessAggregator
+}
+
+package "<<Strategy>> output format" as OutputFormat {
+  interface ReportWriter {
+    + write(out_dir : Path, name : String, data : Map<String, Object>) : void
+  }
+  class JsonReportWriter
+}
+
+class Stats {
+  + {static} average(values : List<Double>) : double
+  + {static} median(sorted : List<Double>) : double
+  + {static} stdDev(values : List<Double>) : double
+  + {static} percentile(sorted : List<Long>, p : int) : long
+  + {static} round1(value : double) : Number
+}
+
+LineParser <|.. KeyValueLineParser
+Classifier <|.. SensorClassifier
+Classifier <|.. DeviceClassifier
+Classifier <|.. AccessClassifier
+Aggregator <|.. SensorAggregator
+Aggregator <|.. DeviceAggregator
+Aggregator <|.. AccessAggregator
+ReportWriter <|.. JsonReportWriter
+
+Main ..> AnalyzerFactory : uses
+Main ..> LineParser
+Main ..> Classifier
+Main ..> Aggregator
+Main ..> ReportWriter
+
+AnalyzerFactory ..> InputFormat : <<create>>
+AnalyzerFactory ..> RecordType : <<create>>
+AnalyzerFactory ..> OutputFormat : <<create>>
+
+DeviceAggregator .left.> DeviceClassifier : SEVERITIES
+SensorAggregator ..> Stats
+AccessAggregator ..> Stats
+@enduml
