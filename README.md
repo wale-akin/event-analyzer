@@ -55,4 +55,4 @@ The program always writes three files to the output directory: `sensors.json`, `
 
 ## Design
 
-The code uses the Strategy and Factory patterns. The design write-up and class diagram are in `docs/`.
+The code uses the Strategy and Factory patterns. The design document, including the UML class diagram and an explanation of both patterns, is in `docs/design.pdf`.
